@@ -1,0 +1,174 @@
+╔══════════════════════════════════════════════════════════════════╗
+║     DEPLOY TO RENDER.COM — Complete Step-by-Step Guide          ║
+║     Bangla Health Chatbot — IEEE BECITHCON-2026                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+After following this guide, your chatbot will be live at a URL like:
+  https://bangla-health-chatbot.onrender.com
+Anyone in the world can use it from any browser, any device.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 1 — Get your FREE Gemini API Key (5 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open browser → go to: https://aistudio.google.com
+2. Click "Sign in" → use your Google account
+3. Click "Get API Key" in the left sidebar
+4. Click "Create API Key" → choose "Create in new project"
+5. A key appears — it starts with "AIzaSy..."
+6. COPY that key and save it somewhere safe (Notepad/Notes)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 2 — Create a FREE GitHub account & upload the project
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+GitHub is where the code lives online. Render reads from it.
+
+STEP 1: Create GitHub account
+  → Go to: https://github.com
+  → Click "Sign up" — use your email
+  → Verify email → complete signup
+
+STEP 2: Create a new repository (repo)
+  → After login, click the "+" icon (top right corner)
+  → Click "New repository"
+  → Repository name: bangla-health-chatbot
+  → Make sure "Public" is selected
+  → Check the box: "Add a README file"
+  → Click "Create repository" (green button)
+
+STEP 3: Upload project files
+  → You are now on your repo page
+  → Click "Add file" → "Upload files"
+  → Drag and drop ALL files from the "bangla-chatbot-render" folder:
+       app.py
+       requirements.txt
+       Procfile
+       runtime.txt
+       render.yaml
+       .gitignore
+  → Then open the "templates" folder and upload:
+       templates/index.html
+       (click "Upload files" again, navigate into templates/)
+  
+  ⚠️ IMPORTANT: Do NOT upload the .env file — never!
+  
+  → Scroll down → click "Commit changes" (green button)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 3 — Deploy on Render.com (FREE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STEP 1: Create Render account
+  → Go to: https://render.com
+  → Click "Get Started for Free"
+  → Click "Sign up with GitHub" ← use the same GitHub account
+  → Authorize Render to access GitHub
+
+STEP 2: Create a new Web Service
+  → After login, click "New +" (top right)
+  → Click "Web Service"
+  → You will see your GitHub repos listed
+  → Click "Connect" next to "bangla-health-chatbot"
+
+STEP 3: Configure the service
+  Fill in these exact values:
+
+  Name:              bangla-health-chatbot
+  Region:            Singapore (closest to Bangladesh)
+  Branch:            main
+  Runtime:           Python 3
+  Build Command:     pip install -r requirements.txt
+  Start Command:     gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+  Instance Type:     Free ← make sure this is selected!
+
+STEP 4: Add your API key (CRITICAL)
+  → Scroll down to "Environment Variables"
+  → Click "Add Environment Variable"
+  → Key:   GEMINI_API_KEY
+  → Value: paste your key from Phase 1 (AIzaSy...)
+  → Click "Add"
+
+STEP 5: Deploy!
+  → Scroll to bottom → click "Create Web Service" (purple button)
+  → Render will now build and deploy your app
+  → This takes 3–5 minutes
+  → You will see logs scrolling — this is normal
+
+STEP 6: Get your live URL
+  → When you see "Your service is live" or "==> Build successful"
+  → Look at the top of the page for your URL:
+     https://bangla-health-chatbot.onrender.com
+  → Click it → your chatbot is LIVE on the internet!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 4 — Share with your team
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Send this URL to Muaz for testing:
+  https://your-app-name.onrender.com
+
+For Muaz to download evaluation logs:
+  https://your-app-name.onrender.com/export-log
+  → Open this in browser → Ctrl+S to save the JSON file
+  → Or right-click → Save As → save as "session_logs.json"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT NOTES ABOUT FREE TIER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ Render free tier "sleeps" after 15 minutes of no use.
+   First load after sleep takes ~30 seconds — this is normal.
+   Just wait, it will wake up.
+
+⚠️ Logs reset when the app sleeps.
+   So Muaz should export logs immediately after each test session
+   by visiting: https://your-app.onrender.com/export-log
+
+⚠️ 750 free hours per month — more than enough for your project.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Build failed — "No module named flask"
+  → Check requirements.txt was uploaded correctly to GitHub
+  → Go to Render → Manual Deploy → Clear cache & deploy
+
+App loads but chatbot shows error
+  → Go to Render Dashboard → your service → "Environment"
+  → Make sure GEMINI_API_KEY is set correctly
+  → No spaces, no quotes around the key
+
+App shows "Internal Server Error"
+  → Go to Render → Logs tab → read the error message
+  → Most common: API key missing or wrong
+
+Page not found (404)
+  → The templates/index.html might not be uploaded
+  → Go to GitHub and check the templates/ folder exists
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+FOR YOUR IEEE PAPER — Deployment Details
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tell Moba to write in the paper:
+
+"The system was deployed as a web application on Render cloud 
+platform, accessible via standard mobile and desktop web browsers
+without requiring software installation. The deployment utilized
+Gunicorn as a WSGI production server, with the application hosted
+at [your URL]. This web-based deployment approach ensures 
+accessibility for rural users with smartphone internet access,
+eliminating the barrier of application installation."
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+QUICK REFERENCE LINKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Gemini API Key:   https://aistudio.google.com
+  GitHub:           https://github.com
+  Render:           https://render.com
+  Your live app:    https://bangla-health-chatbot.onrender.com
+  Export logs:      https://bangla-health-chatbot.onrender.com/export-log
+  Health check:     https://bangla-health-chatbot.onrender.com/health

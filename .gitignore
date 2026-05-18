@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+session_logs.json
+.DS_Store
